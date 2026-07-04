@@ -36,7 +36,6 @@ create table bookings(
   seat_number varchar(20),
   payment_status varchar(20) check(payment_status in ('Pending', 'Confirmed', 'Cancelled', 'Refunded')),
   total_cost decimal(10,2) not null check(total_cost>=0),
-  created_at timestamp default current_timestamp,
 
   constraint fk_booking_user
       foreign key (user_id) references users(user_id) on delete cascade,
